@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>能面3Dビューア</title>
+
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js"></script>
+
+<style>
+body {
+  margin: 20px;
+  font-family: sans-serif;
+}
+
+model-viewer {
+  width: 100%;
+  height: 600px;
+  background-color: #dddddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>能面3Dビューア</h1>
+
+<model-viewer
+src="./aka_1.glb"
+camera-controls
+auto-rotate
+ar
+ar-modes="webxr scene-viewer quick-look">
+</model-viewer>
