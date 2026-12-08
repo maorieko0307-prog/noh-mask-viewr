@@ -1,34 +1,104 @@
 <!DOCTYPE html>
 <html>
+
 <head>
 <meta charset="utf-8">
-<title>能面3Dビューア</title>
 
-<script type="module" src="https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js"></script>
+<title>
+黒川能デジタルアーカイブ
+</title>
+
+<script type="module"
+src="https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js">
+</script>
 
 <style>
-body {
-  margin: 20px;
-  font-family: sans-serif;
+
+body{
+font-family:sans-serif;
+margin:20px;
 }
 
-model-viewer {
-  width: 100%;
-  height: 600px;
-  background-color: #dddddd;
+model-viewer{
+width:100%;
+height:700px;
+background:#dddddd;
 }
+
+select{
+font-size:20px;
+padding:10px;
+}
+
 </style>
 
 </head>
 
 <body>
 
-<h1>能面3Dビューア</h1>
+<h1>黒川能デジタルアーカイブ</h1>
+
+<select id="maskSelect">
+
+<option value="aka_10.1.glb">赤面 10%</option>
+<option value="aka_20.1.glb">赤面 20%</option>
+
+<option value="heita_10.1glb.glb">平太 10%</option>
+<option value="heita_20.1.glb">平太 20%</option>
+
+<option value="komen_10.1.glb">小面 10%</option>
+<option value="komen_20.1.glb">小面 20%</option>
+
+<option value="saru_10.1.glb">猿 10%</option>
+<option value="saru_20.1.glb">猿 20%</option>
+
+<option value="shishi_10.1.glb">獅子 10.1</option>
+<option value="shishi_10.2.glb">獅子 10.2</option>
+
+<option value="shishi_20.1.glb">獅子 20.1</option>
+<option value="shishi_20.2.glb">獅子 20.2</option>
+
+<option value="hannya_fiatback_v2.glb">般若 原版</option>
+<option value="hannya_fiatback_fille.glb">般若 Fill</option>
+
+<option value="hannya_fiatback_v20.5.glb">般若 V 50%</option>
+<option value="hannya_fiatback_fille0.5.glb">般若 Fill 50%</option>
+
+<option value="hannya_fiatback_v20.2.glb">般若 V 20%</option>
+<option value="hannya_fiatback_fille0.2.glb">般若 Fill 20%</option>
+
+<option value="hannya_flatback_v20.1.glb">般若 V 10%</option>
+<option value="hannya_fiatback_fille0.1.glb">般若 Fill 10%</option>
+
+</select>
+
+<br><br>
 
 <model-viewer
-src="./aka_10.1.glb"
+id="viewer"
+src="aka_10.1.glb"
 camera-controls
 auto-rotate
 ar
-ar-modes="webxr scene-viewer quick-look">
+ar-modes="webxr scene-viewer quick-look"
+
+style="width:100%;height:700px;">
 </model-viewer>
+
+<script>
+
+document
+.getElementById('maskSelect')
+.addEventListener('change', function(){
+
+document
+.getElementById('viewer')
+.src=this.value;
+
+});
+
+</script>
+
+</body>
+
+</html>
